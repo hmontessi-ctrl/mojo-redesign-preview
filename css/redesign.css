@@ -282,3 +282,12 @@ main.redesign { width: 100%; max-width: none; padding: 0; color: var(--mojo-rede
   .modernNavigationLinks .modernNavCall{display:block;color:var(--mojo-redesign-violet);border-bottom:0}
 }
 @media(min-width:921px){.modernNavCall{display:none}}
+
+/* Tight footer (Hugo, Dec 18): flowing columns, no stretched grid rows or gaps. */
+.companyFooter{padding-block:1.4rem 1.1rem;line-height:1.4}
+.companyFooter>nav{display:block;columns:4;column-gap:1.6rem;margin:0 0 .9rem}
+.companyFooter .navigationGroup{break-inside:avoid;margin-bottom:1rem;row-gap:.22rem}
+.companyFooter .navigationGroup strong{margin-bottom:.15rem}
+.companyFooter .navigationGroup a{padding-block:.08rem}
+@media(max-width:920px){.companyFooter>nav{columns:3}}
+@media(max-width:620px){.companyFooter>nav{columns:2;column-gap:1.2rem}.companyFooter{padding-block:1.1rem .9rem}}
