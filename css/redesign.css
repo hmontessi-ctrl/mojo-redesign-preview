@@ -136,7 +136,6 @@ main.redesign { width: 100%; max-width: none; padding: 0; color: var(--mojo-rede
 .redesign .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .redesign :is(.service, .work-item, .offer, .directory-panel) { padding: clamp(1.15rem, 2.6vw, 1.85rem); border: 1px solid var(--mojo-redesign-line); border-radius: 14px; background: #fffdfd; }
 .redesign .service { display: flex; flex-direction: column; align-items: start; }
-.redesign a:is(.service, .project):hover { border-color: #b9a4e3; }
 .redesign :is(.service, .work-item, .offer, .directory-panel) p { margin-top: .65rem; color: var(--mojo-redesign-quiet); }
 .redesign .service .text-link { margin-top: auto; padding-top: 1rem; }
 .redesign .service-icon { display: grid; place-items: center; width: 43px; height: 43px; margin-bottom: 1.15rem; border-radius: 10px; color: var(--mojo-redesign-violet); background: var(--mojo-redesign-lilac); }
@@ -227,3 +226,31 @@ main.redesign { width: 100%; max-width: none; padding: 0; color: var(--mojo-rede
 .bottleneck-form .fine{color:#625b6d;font-size:.85rem}
 @media(max-width:1000px){.redesign .cards-4{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:760px){.redesign :is(.cards-4,.offer-3,.client-6){grid-template-columns:1fr}.bottleneck-row{grid-template-columns:1fr}.bottleneck-form .form-2{grid-template-columns:1fr}}
+
+/* Mojo neon cards (Hugo, Dec 18): every card outlined logo pink into LABS blue,
+   white inside so text stays readable. Services, pricing, work, clients, panels. */
+.redesign :is(.service, .offer, .work-item, .directory-panel, .project) {
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fffdfd, #fffdfd) padding-box,
+    linear-gradient(135deg, #e8006f 0%, #7b2ff7 48%, #00b7eb 100%) border-box;
+  box-shadow: 0 2px 14px rgba(0, 183, 235, .13), 0 2px 10px rgba(232, 0, 111, .09);
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.redesign :is(.service, .offer, .work-item, .directory-panel, .project):nth-child(even) {
+  background:
+    linear-gradient(#fffdfd, #fffdfd) padding-box,
+    linear-gradient(225deg, #00b7eb 0%, #7b2ff7 52%, #e8006f 100%) border-box;
+}
+.redesign .work-item.featured {
+  background:
+    linear-gradient(var(--mojo-redesign-lilac), var(--mojo-redesign-lilac)) padding-box,
+    linear-gradient(135deg, #e8006f 0%, #7b2ff7 48%, #00b7eb 100%) border-box;
+}
+.redesign a:is(.service, .project):hover, .redesign .offer:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 26px rgba(0, 183, 235, .26), 0 6px 20px rgba(232, 0, 111, .18);
+}
+@media (prefers-reduced-motion: reduce) {
+  .redesign a:is(.service, .project):hover, .redesign .offer:hover { transform: none; }
+}
