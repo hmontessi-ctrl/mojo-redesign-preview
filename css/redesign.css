@@ -254,3 +254,31 @@ main.redesign { width: 100%; max-width: none; padding: 0; color: var(--mojo-rede
 @media (prefers-reduced-motion: reduce) {
   .redesign a:is(.service, .project):hover, .redesign .offer:hover { transform: none; }
 }
+
+/* Clean header (Hugo, Dec 18): one row always; hamburger on phones/tablets,
+   no wrapping links under the logo. Checkbox toggle, no JS needed. */
+.modernNavToggle{position:absolute;opacity:0;pointer-events:none}
+.modernNavBurger,.modernNavCall{display:none}
+.modernNavigationLinks{flex-wrap:nowrap;white-space:nowrap}
+.modernMenu>summary{list-style:none}
+.modernMenu>summary::-webkit-details-marker{display:none}
+.modernMenu>summary::after{content:" ▾";color:var(--mojo-redesign-violet);font-size:.8em}
+@media(max-width:920px){
+  .companyNavigation.modernNavigation{grid-template-columns:auto 1fr auto auto;gap:0 .6rem;min-height:72px;padding-inline:16px}
+  .modernNavigation .companyWordmark,body.formalPage .modernNavigation .companyWordmark{width:82px;height:64px;grid-column:1;grid-row:1}
+  .modernNavigation .companyWordmark img,body.formalPage .modernNavigation .companyWordmark img{width:114px}
+  .modernNavigation .modernContactLink{grid-column:3;grid-row:1;min-height:40px;padding:.5rem .75rem;border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(90deg,#e8006f,#00b7eb) border-box}
+  .modernContactLong{display:none}
+  .modernNavBurger{grid-column:4;grid-row:1;display:grid;align-content:center;gap:5px;width:44px;height:44px;padding:10px;box-sizing:border-box;cursor:pointer;border:1px solid var(--mojo-redesign-line);border-radius:9px;background:#fff}
+  .modernNavBurger span{display:block;height:2.5px;border-radius:2px;background:var(--mojo-redesign-ink);transition:.2s}
+  .modernNavToggle:checked ~ .modernNavBurger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .modernNavToggle:checked ~ .modernNavBurger span:nth-child(2){opacity:0}
+  .modernNavToggle:checked ~ .modernNavBurger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .modernNavToggle:focus-visible ~ .modernNavBurger{outline:3px solid #9169ef;outline-offset:3px}
+  .modernNavigationLinks{display:none;grid-column:1/-1;grid-row:2;white-space:normal;padding:6px 0 14px;border-top:1px solid var(--mojo-redesign-line)}
+  .modernNavToggle:checked ~ .modernNavigationLinks{display:grid;gap:0}
+  .modernNavigationLinks > a,.modernMenu > summary{display:block;padding:.85rem .25rem;font-size:1.02rem;border-bottom:1px solid var(--mojo-redesign-line)}
+  .modernMenuPanel{position:static;transform:none;width:auto;max-height:none;overflow:visible;box-shadow:none;border:0;border-radius:0;padding:.6rem .25rem 1rem;background:var(--mojo-redesign-lilac)}
+  .modernNavigationLinks .modernNavCall{display:block;color:var(--mojo-redesign-violet);border-bottom:0}
+}
+@media(min-width:921px){.modernNavCall{display:none}}
